@@ -28,9 +28,9 @@ The project is developed in three runnable stages (V0, V1, V2).
 ## Versions
 | Version | Content | Status |
 |---|---|---|
-| V0 | SIR equations + agent-based simulation (move, infect, animate) | done |
-| V1 | Story extensions (incubation, zombie types, quarantine, vaccine) | in progress |
-| V2 | Tests, logging, argparse, config file, interface, experiments | planned |
+| v0 | SIR equations + agent-based simulation (move, infect, animate) | done |
+| v1 | Story extensions (incubation, zombie types, quarantine, vaccine) | idone |
+| v2 | Tests, logging, argparse, config file, interface, experiments | in progress |
 
 ## Setup
     python -m venv .venv
