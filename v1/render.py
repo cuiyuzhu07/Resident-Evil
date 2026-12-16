@@ -72,6 +72,7 @@ def animate_world(world, frames=100, interval=100):
     }
 
     def update(frame):
+        """Advance the world one step and redraw the points and counts."""
         world.step()
 
         positions = world.get_positions()

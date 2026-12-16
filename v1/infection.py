@@ -9,9 +9,11 @@ import math
 contact_dis = 8.0
 cell_size = contact_dis
 def get_cell(x, y, cell_size):
+    """Return the (column, row) grid cell containing the point (x, y)."""
     return int(x // cell_size), int(y // cell_size)
 
 def build_grid(people, cell_size):
+    """Group people into a dict {cell: [people in that cell]}."""
     grid = {}
 
     for person in people:
@@ -25,6 +27,10 @@ def build_grid(people, cell_size):
     return grid
 
 def find_contacts(people, cell_size):
+    """Return (a, b) pairs of people closer than the contact distance.
+
+    Only the cell of a person and its 8 neighbours are checked.
+    """
     grid = build_grid(people, cell_size)
     contacts = []
 

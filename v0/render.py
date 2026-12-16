@@ -1,3 +1,4 @@
+"""Plotting and animation for V0: SIR curves and live world view."""
 
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
@@ -68,8 +69,9 @@ def animate_world(world, frames=100, interval=100):
     }
 
     def update(frame):
+        """Advance the world one step and redraw the points and counts."""
         world.step()
-
+   
         positions = world.get_positions()
         states = world.get_states()
         counts = world.get_counts()
