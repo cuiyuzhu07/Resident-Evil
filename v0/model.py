@@ -1,5 +1,6 @@
+"""Simulation logic for V0: SIR equations, people, movement and World."""
 import random
-from .infection import find_contacts, update_infection
+from .infection import find_contacts, update_infection, cell_size
 def simulate_sir(n, i0, beta, gamma, days, dt=0.1):
     """Simulate the SIR model with Euler steps.
 
@@ -63,7 +64,7 @@ class World:
         for person in self.people:
             move(person, self.step_size, self.size)
         # --- B plugs the infection logic here ---
-        contacts = find_contacts(self.people, 2.0)
+        contacts = find_contacts(self.people, cell_size)
 
         update_infection(
             self.people,
@@ -88,12 +89,3 @@ class World:
             counts[person["state"]] += 1
         return counts
 
-from . import config
-from .model import World
-
-world = World(config)
-print("start:", world.get_counts())
-for _ in range(100):
-    world.step()
-print("after 100 steps:", world.get_counts())
-print("first 3 positions:", world.get_positions()[:3])

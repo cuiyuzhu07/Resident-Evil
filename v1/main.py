@@ -1,4 +1,4 @@
-"""Entry point of V0: SIR reference curve + agent-based animation."""
+"""Entry point of V1: SIR reference curve + agent-based animation."""
 from . import config
 from .model import simulate_sir, World
 from .render import plot_sir, animate_world
