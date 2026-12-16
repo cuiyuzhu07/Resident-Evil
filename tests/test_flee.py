@@ -1,8 +1,8 @@
 """Tests for fleeing."""
 import random
-from V1 import config
-from V1.infection import build_grid
-from V1.model import World, flee, find_nearest_zombie, make_person
+from v1 import config
+from v1.infection import build_grid
+from v1.model import World, flee, find_nearest_zombie, make_person
 
 
 def test_flee_increases_distance():

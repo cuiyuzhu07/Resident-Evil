@@ -5,7 +5,7 @@ trigger a lockdown (everybody moves much less), start a vaccination
 campaign at any moment, change the speed, or restart.
 
 Run from the project root:
-    python -m V1.interface
+    python -m v1.interface
 
 tkinter repeats the simulation with root.after() callbacks instead of a
 while loop, so the window stays responsive.

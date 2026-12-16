@@ -1,5 +1,5 @@
-from V0 import config
-from V0.model import simulate_sir
+from v0 import config
+from v0.model import simulate_sir
 
 
 def test_population_conserved():

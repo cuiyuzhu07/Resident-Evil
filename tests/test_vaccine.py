@@ -1,9 +1,9 @@
 """Tests for the vaccine event (task 3.6)."""
 from types import SimpleNamespace
 
-from V1 import config
-from V1.model import World
-from V1.vaccine import make_vaccine_schedule
+from v1 import config
+from v1.model import World
+from v1.vaccine import make_vaccine_schedule
 
 
 def settings(**changes):

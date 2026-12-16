@@ -5,7 +5,7 @@ each other. The SIR equations are provided as a reference curve.
 
 ## Run (from the project root)
     pip install -r requirements.txt
-    python -m V0.main
+    python -m v0.main
 
 Do not run `python V0/main.py` directly: the modules use relative imports.
 

@@ -1,6 +1,6 @@
 """Tests for shelters."""
-from V1 import config
-from V1.model import World
+from v1 import config
+from v1.model import World
 
 
 def test_capacity_never_exceeded():

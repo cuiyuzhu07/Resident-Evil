@@ -1,6 +1,6 @@
 """Tests for the world and movement."""
-from V0 import config
-from V0.model import World
+from v0 import config
+from v0.model import World
 from types import SimpleNamespace
 
 

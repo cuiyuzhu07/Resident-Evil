@@ -1,7 +1,7 @@
 """Tests for contact detection."""
 import random
-from V0.infection import find_contacts, cell_size, contact_dis
-from V0.model import make_person
+from v0.infection import find_contacts, cell_size, contact_dis
+from v0.model import make_person
 
 
 def test_grid_matches_bruteforce():

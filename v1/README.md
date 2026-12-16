@@ -4,14 +4,14 @@ Built on V0 by adding code only. V0 is unchanged and still runs on its own.
 
 ## Run (from the project root)
     pip install -r requirements.txt
-    python -m V1.main
+    python -m v1.main
 
 Do not run `python V1/main.py` directly: the modules use relative imports.
 
 Player interface (task 4.3) and report charts (task 4.4):
-    python -m V1.interface
-    python -m V1.charts                 # demo experiments
-    python -m V1.charts results.csv     # results of task 4.2
+    python -m v1.interface
+    python -m v1.charts                 # demo experiments
+    python -m v1.charts results.csv     # results of task 4.2
 
 ## New in V1
 - **Shelters (task 3.1)**: circular safe zones with limited capacity,

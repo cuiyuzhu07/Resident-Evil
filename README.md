@@ -38,7 +38,7 @@ The project is developed in three runnable stages (V0, V1, V2).
     pip install -r requirements.txt
 
 ## Run (from the project root)
-    python -m V0.main
+    python -m v0.main
 
 ## Run tests
     python -m pytest tests/

@@ -12,8 +12,8 @@ Until 4.2 exists, `demo_results()` runs a few small experiments
 (no vaccine vs. early vs. late vaccine) so the charts can be tested.
 
 Run from the project root:
-    python -m V1.charts                     # demo data
-    python -m V1.charts results.csv         # real data from 4.2
+    python -m v1.charts                     # demo data
+    python -m v1.charts results.csv         # real data from 4.2
 """
 import csv
 import os

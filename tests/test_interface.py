@@ -1,6 +1,6 @@
 """Tests for the player controls behind the interface (task 4.3)."""
-from V1 import config
-from V1.interface import Game, LOCKDOWN_FACTOR
+from v1 import config
+from v1.interface import Game, LOCKDOWN_FACTOR
 
 
 def test_vaccine_waits_for_the_player():

@@ -1,7 +1,7 @@
 """Tests for quarantine zones and walls (task 3.5)."""
-from V1 import config
-from V1.model import World
-from V1.quarantine import make_walls, path_hits_wall
+from v1 import config
+from v1.model import World
+from v1.quarantine import make_walls, path_hits_wall
 
 
 def inside(person, zone):

@@ -1,9 +1,9 @@
 """Tests for the supplies system (task 3.7)."""
 from types import SimpleNamespace
 
-from V1 import config
-from V1.model import World
-from V1.supplies import pick_up_supplies, resolve_fights
+from v1 import config
+from v1.model import World
+from v1.supplies import pick_up_supplies, resolve_fights
 
 
 def settings(**changes):

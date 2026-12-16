@@ -2,7 +2,7 @@
 import matplotlib
 matplotlib.use("Agg")
 
-from V1.charts import (demo_results, load_results, make_report_figures,
+from v1.charts import (demo_results, load_results, make_report_figures,
                        mean_and_std, save_results)
 
 
