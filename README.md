@@ -29,7 +29,7 @@ The project is developed in three runnable stages (V0, V1, V2).
 | Version | Content | Status |
 |---|---|---|
 | v0 | SIR equations + agent-based simulation (move, infect, animate) | done |
-| v1 | Story extensions (incubation, zombie types, quarantine, vaccine) | idone |
+| v1 | Story extensions (quarantine, vaccine) | idone |
 | v2 | Tests, logging, argparse, config file, interface, experiments | in progress |
 
 ## Setup
