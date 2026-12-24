@@ -30,3 +30,8 @@ AMMO_PER_CRATE = 3          # bullets in one ammo crate
 FOOD_PER_CRATE = 20         # days of food in one food crate
 FIGHT_WIN_PROB = 0.5        # chance an armed survivor kills a zombie
 FOOD_BONUS = 0.2            # extra chance when the survivor has food
+# Task 3.3: Incubation period
+INCUBATION_DAYS = 3
+
+# Task 3.4: Zombie type configuration
+ZOMBIE_TYPE = "standard"

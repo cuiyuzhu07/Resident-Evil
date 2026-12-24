@@ -5,6 +5,7 @@ vaccine event and supplies on top of V0.
 """
 import math
 import random
+from .zombies import create_zombie
 
 from .infection import (find_contacts, update_infection, cell_size,
                         build_grid, get_cell)
@@ -127,8 +128,12 @@ class World:
         self.day = 0
         self.shelters = make_shelters(getattr(config, "SHELTERS", []))
         self.people = [make_person(self.size) for _ in range(config.N)]
+
         for person in self.people[:config.I0]:
             person["state"] = "I"
+            person["zombie"] = create_zombie(
+                getattr(config, "ZOMBIE_TYPE", "standard")
+            )
         # Task 3.5: quarantine walls
         self.wall_cell = WALL_CELL
         self.walls = make_walls(getattr(config, "QUARANTINE_ZONES", []))
@@ -165,7 +170,15 @@ class World:
             if zombie is not None:
                 flee(person, zombie, speed, self.size)
             else:
-                move(person, self.step_size, self.size)
+                speed = self.step_size
+
+                if person["state"] == "I":
+                    zombie = person.get("zombie")
+
+                    if zombie is not None:
+                        speed = zombie.move_speed(speed)
+
+                move(person, speed, self.size)
             undo_if_blocked(person, old_x, old_y, self.walls)
         enter_shelters(self.people, self.shelters)
         if self.supplies:
@@ -190,7 +203,9 @@ class World:
             self.people,
             contacts,
             self.config.BETA,
-            self.config.GAMMA
+            self.config.GAMMA,
+            getattr(self.config, "INCUBATION_DAYS", 3),
+            getattr(self.config, "ZOMBIE_TYPE", "standard")
         )
         self.day += 1
 
@@ -204,7 +219,7 @@ class World:
 
     def get_counts(self):
         """Return a dict such as {'S': 195, 'I': 5, 'R': 0}."""
-        counts = {"S": 0, "I": 0, "R": 0}
+        counts = {"S": 0,"E":0 ,"I": 0, "R": 0}
         for person in self.people:
             counts[person["state"]] += 1
         return counts
@@ -225,7 +240,7 @@ class World:
         not counted.
         """
         return sum(1 for p in self.people
-                   if p["state"] in ("I", "R") and not p.get("immune"))
+                   if p["state"] in ("E","I", "R") and not p.get("immune"))
 
     def get_supply_counts(self):
         """Return crates left on the map and supplies carried by survivors.

@@ -26,7 +26,7 @@ except ImportError:          # tkinter is missing on some Python installs
     tk = None
 
 LOCKDOWN_FACTOR = 0.2        # movement during a lockdown, compared to normal
-COLORS = {"S": "green", "I": "red", "R": "grey"}
+COLORS = {"S": "green","E":"orange", "I": "red", "R": "grey"}
 
 
 class Game:
@@ -66,14 +66,16 @@ class Game:
 
     def finished(self):
         """The game ends when no zombie is left or the last day is reached."""
-        no_zombies = self.world.get_counts()["I"] == 0
+        counts = self.world.get_counts()
+        no_zombies = counts["I"] == 0 and counts["E"] == 0
         return no_zombies or self.world.day >= self.config.DAYS
 
     def status(self):
         """Return a one-line summary of the current day."""
         c = self.world.get_counts()
         text = (f"Day {self.world.day}   Survivors {c['S']}   "
-                f"Zombies {c['I']}   Removed {c['R']}   "
+                f"Exposed {c['E']}   Zombies {c['I']}   "
+                f"Removed {c['R']}   "
                 f"Vaccinated {self.world.get_vaccinated_count()}")
         if hasattr(self.world, "zombies_killed"):
             text += f"   Killed {self.world.zombies_killed}"

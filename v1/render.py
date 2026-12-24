@@ -67,6 +67,7 @@ def animate_world(world, frames=100, interval=100):
 
     colors = {
         "S": "green",
+        "E": "orange",
         "I": "red",
         "R": "grey"
     }
